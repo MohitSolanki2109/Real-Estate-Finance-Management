@@ -1,0 +1,218 @@
+/* General */
+body {
+  font-family: 'Times New Roman', Times, serif, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f8f8f8;
+  color: #333;
+}
+
+/* Header */
+header {
+  background: #222;
+  padding: 15px;
+  color: #fff;
+}
+header .logo {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+header nav a {
+  color: #fff;
+  margin: 0 10px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+header nav a:hover {
+  color: #ff9800;
+}
+
+/* Hero */
+.hero {
+  background: #333;
+  color: #fff;
+  padding: 80px 20px;
+}
+.hero h1 {
+  font-size: 2.5em;
+}
+.hero .btn {
+  background: #ff9800 !important;
+  color: #fff !important;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+.hero .btn:hover {
+  background: #e68900 !important;
+}
+/* ✅ Hover effect only for Partner Details cards */
+.about .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* About & Services Sections */
+.about,
+.services {
+  background: #f9f9f9;
+  padding: 60px 20px;
+  text-align: center;
+}
+.services h2 {
+  font-size: 36px;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+/* Service Cards */
+.services .card {
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+.services .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+.services .card h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+.services .card p {
+  font-size: 16px;
+  color: #555;
+}
+/* ✅ Hover effect only for images */
+img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+img:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Forms */
+form {
+  max-width: 400px;
+  margin: 30px auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+form input,
+form textarea,
+form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 25px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+form button {
+  width: 100%;
+  background: #ff9800;
+  color: #fff;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+form button:hover {
+  background: #e68900;
+}
+
+/* Tables */
+table {
+  width: 90%;
+  margin: 30px auto;
+  border-collapse: collapse;
+  background: #fff;
+}
+table th,
+table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+table th {
+  background: #ff9800;
+  color: #fff;
+}
+
+/* Footer */
+footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+footer a:hover {
+  color: #ff9800;
+}
+
+/* Contact Section */
+.contact {
+  padding: 50px 20px;
+  text-align: center;
+}
+.contact h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+.contact p {
+  color: #666;
+  margin-bottom: 20px;
+}
+.contact form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 25px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.contact button {
+  background: #ff9800;
+  color: #fff;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.contact button:hover {
+  background: #e68900;
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+  header nav {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 1.8em;
+  }
+  .services h2 {
+    font-size: 28px;
+  }
+}
+form {max-width:400px; margin:30px auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);} 
+form select {width:100%; padding:10px; margin-bottom:25px; border:1px solid #ccc; border-radius:5px;} 
+form button {width: 100%;background:#ff9800; color:#fff; padding:10px; border:none; border-radius:5px; cursor:pointer;} 
+form input, form textarea {width:95%; padding:10px; margin-bottom:25px; border:1px solid #ccc; border-radius:5px;} 
+  form button:hover {background:#e68900;} table {width:90%; margin:30px auto; border-collapse:collapse; background:#fff;}
