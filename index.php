@@ -408,6 +408,7 @@
           <li class="nav-item"><a href="#myservice">Services</a></li>
           <li class="nav-item"><a href="contact.php" target="_blank">Contact</a></li>
           <li class="nav-item"><a href="login.php" target="_blank">Login</a></li>
+          <li class="nav-item"><a href="signup.php" target="_blank">Sign Up</a></li>
         </ul>
       </div>
     </nav>
