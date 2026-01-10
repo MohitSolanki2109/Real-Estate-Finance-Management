@@ -3,23 +3,36 @@
 $message = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = $conn->real_escape_string($_POST['name']);
-    $email = $conn->real_escape_string($_POST['email']);
-    $phone = $conn->real_escape_string($_POST['phone']);
-    $service_type = $conn->real_escape_string($_POST['service_type']);
+    $name = trim($_POST['name']);
+    $email = trim($_POST['email']);
+    $phone = trim($_POST['phone']);
+    $service_type = trim($_POST['service_type']);
 
-    // ✅ check duplicate email
-    $check = $conn->query("SELECT id FROM new_client_data WHERE email='$email'");
-    if ($check->num_rows > 0) {
-        $message = "<div class='alert alert-danger'>⚠️ Email already exists!</div>";
+    // ✅ Check for duplicate email using prepared statement
+    $check = $conn->prepare("SELECT id FROM new_client_data WHERE email = ?");
+    if (!$check) {
+        $message = "<div class='alert alert-danger'>❌ Database error: " . $conn->error . "</div>";
     } else {
-        $sql = "INSERT INTO new_client_data (name, email, phone, service_type) 
-                VALUES ('$name','$email','$phone','$service_type')";
-        if ($conn->query($sql) === TRUE) {
-            $message = "<div class='alert alert-success'>✅ Client added successfully!</div>";
+        $check->bind_param("s", $email);
+        $check->execute();
+        $check->store_result();
+        if ($check->num_rows > 0) {
+            $message = "<div class='alert alert-danger'>⚠️ Email already exists! Please use a different email.</div>";
         } else {
-            $message = "<div class='alert alert-danger'>❌ Error: " . $conn->error . "</div>";
+            $stmt = $conn->prepare("INSERT INTO new_client_data (name, email, phone, service_type) VALUES (?, ?, ?, ?)");
+            if (!$stmt) {
+                $message = "<div class='alert alert-danger'>❌ Database error: " . $conn->error . "</div>";
+            } else {
+                $stmt->bind_param("ssss", $name, $email, $phone, $service_type);
+                if ($stmt->execute()) {
+                    $message = "<div class='alert alert-success'>✅ Client added successfully!</div>";
+                } else {
+                    $message = "<div class='alert alert-danger'>❌ Error: " . $stmt->error . "</div>";
+                }
+                $stmt->close();
+            }
         }
+        $check->close();
     }
 }
 
