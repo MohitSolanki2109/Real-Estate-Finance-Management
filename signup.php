@@ -14,41 +14,74 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $name = trim($_POST['name']);
         $email = trim($_POST['email']);
 
-        $stmt = $conn->prepare("INSERT INTO admins (name, email, arn_code, password, role) VALUES (?, ?, ?, ?, 'admin')");
-        $stmt->bind_param("ssss", $name, $email, $arn_code, $password);
-
-        if ($stmt->execute()) {
-            $success = "✅ Admin account created successfully!";
+        // ✅ Check for duplicate email
+        $check = $conn->prepare("SELECT id FROM admins WHERE email = ?");
+        $check->bind_param("s", $email);
+        $check->execute();
+        $check->store_result();
+        if ($check->num_rows > 0) {
+            $error = "❌ Email already exists. Please use a different email.";
         } else {
-            $error = "❌ Failed to create Admin account: " . $stmt->error; // Provide error details
+            $stmt = $conn->prepare("INSERT INTO admins (name, email, arn_code, password, role) VALUES (?, ?, ?, ?, 'admin')");
+            $stmt->bind_param("ssss", $name, $email, $arn_code, $password);
+
+            if ($stmt->execute()) {
+                $success = "✅ Admin account created successfully!";
+            } else {
+                $error = "❌ Failed to create Admin account: " . $stmt->error;
+            }
+            $stmt->close();
         }
+        $check->close();
 
     } elseif ($role === 'assistant') {
         $name = trim($_POST['name']);
         $email = trim($_POST['email']);
 
-        $stmt = $conn->prepare("INSERT INTO admins (name, email, password, role) VALUES (?, ?, ?, 'assistant')");
-        $stmt->bind_param("sss", $name, $email, $password);
-
-        if ($stmt->execute()) {
-            $success = "✅ Assistant account created successfully!";
+        // ✅ Check for duplicate email
+        $check = $conn->prepare("SELECT id FROM admins WHERE email = ?");
+        $check->bind_param("s", $email);
+        $check->execute();
+        $check->store_result();
+        if ($check->num_rows > 0) {
+            $error = "❌ Email already exists. Please use a different email.";
         } else {
-            $error = "❌ Failed to create Assistant account: " . $stmt->error; // Provide error details
+            $stmt = $conn->prepare("INSERT INTO admins (name, email, password, role) VALUES (?, ?, ?, 'assistant')");
+            $stmt->bind_param("sss", $name, $email, $password);
+
+            if ($stmt->execute()) {
+                $success = "✅ Assistant account created successfully!";
+            } else {
+                $error = "❌ Failed to create Assistant account: " . $stmt->error;
+            }
+            $stmt->close();
         }
+        $check->close();
 
     } elseif ($role === 'client') {
         $name = trim($_POST['name']);
         $email = trim($_POST['email']);
         $mobile = trim($_POST['mobile_no']);
 
-        $stmt = $conn->prepare("INSERT INTO users (name, email, mobile_no, password) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("ssss", $name, $email, $mobile, $password);
-
-        if ($stmt->execute()) {
-            $success = "✅ Client account created successfully!";
+        // ✅ Check for duplicate email
+        $check = $conn->prepare("SELECT id FROM users WHERE email = ?");
+        $check->bind_param("s", $email);
+        $check->execute();
+        $check->store_result();
+        if ($check->num_rows > 0) {
+            $error = "❌ Email already exists. Please use a different email.";
         } else {
-            $error = "❌ Failed to create Client account: " . $stmt->error; // Provide error details
+            $stmt = $conn->prepare("INSERT INTO users (name, email, mobile_no, password) VALUES (?, ?, ?, ?)");
+            $stmt->bind_param("ssss", $name, $email, $mobile, $password);
+
+            if ($stmt->execute()) {
+                $success = "✅ Client account created successfully!";
+            } else {
+                $error = "❌ Failed to create Client account: " . $stmt->error;
+            }
+            $stmt->close();
         }
+        $check->close();
     }
 }
 ?>
